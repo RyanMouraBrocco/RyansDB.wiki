@@ -15,8 +15,9 @@ I'm still pondering these questions, but they aren't hindering me from designing
 ## 1. Request
 
 <p align="center">
-  <img src="../../docs/imgs/ryans_protocol_request.png" />
+  <img src="https://github.com/RyanMouraBrocco/RyansDB/blob/main/docs/imgs/ryans_protocol_request.png" />
 </p>
+
 
 * **Version:** The protocol version (currently at 1.0.0).
 * **CommandType:** The type of the command.
@@ -28,7 +29,7 @@ I'm still pondering these questions, but they aren't hindering me from designing
 
 ## 2. Response
 <p align="center">
-  <img src="../../docs/imgs/ryans_protocol_response.png" />
+  <img src="https://github.com/RyanMouraBrocco/RyansDB/blob/main/docs/imgs/ryans_protocol_response.png" />
 </p>
   
 * **Version:** The protocol version (currently at 1.0.0).
