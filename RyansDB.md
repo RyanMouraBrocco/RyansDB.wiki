@@ -1,5 +1,3 @@
-# RyansDB
-
 ## What is RyansDB?
 
 This project was designed to be a relational database and handle all connections using its own protocol (The RyansProtocol ([learn more](./src/Protocol/README.md))).
