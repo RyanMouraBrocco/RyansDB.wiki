@@ -47,3 +47,21 @@ I haven't implemented it yet because I judged it unnecessary for the current sta
 For me, the biggest advantage of a binary protocol is the ability to transmit smaller representations of integer types using VarInts. This can significantly reduce message length when dealing with integers, booleans, etc. ([learn more about binary encoding](https://protobuf.dev/programming-guides/encoding/))
 
 **However**, this is not a final decision. In the future, I might consider adding binary encoding to improve the transmission of headers, status codes, or even the message itself if it goes beyond just strings.
+
+## State Machines
+
+It's crucial to have well-defined state machines for deserializing protocol formats within a class. This is even more important for ensuring the correctness of the transmitted data. Then here some state machines i created (using deterministic finite automaton) to deserialize the information of both the request and response protocol formats.
+
+### 1. Request Protocol
+
+<p align="center">
+  <img src="https://github.com/RyanMouraBrocco/RyansDB/blob/main/docs/imgs/state_machine_request_protocol.png" />
+</p>
+
+### 2. Response Protocol
+
+<p align="center">
+  <img src="https://github.com/RyanMouraBrocco/RyansDB/blob/main/docs/imgs/state_machine_response_protocol.png" />
+</p>
+
+The response protocol has been designed but is not yet implemented. It's included here because it will be necessary when creating the RyansDbClient.
