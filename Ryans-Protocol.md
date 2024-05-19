@@ -17,7 +17,7 @@ I'm still pondering these questions, but they aren't hindering me from designing
 ## 1. Request
 
 <p align="center">
-  <img src="https://github.com/RyanMouraBrocco/RyansDB/blob/main/docs/imgs/ryans_protocol_request.png" />
+  <img src="https://github.com/RyanMouraBrocco/RyansDB/blob/main/docs/imgs/protocol/ryans_protocol_request.png" />
 </p>
 
 
@@ -31,7 +31,7 @@ I'm still pondering these questions, but they aren't hindering me from designing
 
 ## 2. Response
 <p align="center">
-  <img src="https://github.com/RyanMouraBrocco/RyansDB/blob/main/docs/imgs/ryans_protocol_response.png" />
+  <img src="https://github.com/RyanMouraBrocco/RyansDB/blob/main/docs/imgs/protocol/ryans_protocol_response.png" />
 </p>
   
 * **Version:** The protocol version (currently at 1.0.0).
@@ -55,13 +55,23 @@ It's crucial to have well-defined state machines for deserializing protocol form
 ### 1. Request Protocol
 
 <p align="center">
-  <img src="https://github.com/RyanMouraBrocco/RyansDB/blob/main/docs/imgs/state_machine_request_protocol.png" />
+  <img src="https://github.com/RyanMouraBrocco/RyansDB/blob/main/docs/imgs/protocol/state_machine_request_protocol.png" />
 </p>
+
+In implementing the request protocol deserializer, I considered using a state machine as a foundation. To achieve this, I decided to implement the state machine using a design pattern called the [state pattern](https://en.wikipedia.org/wiki/State_pattern). While I'm aware that this pattern can impact performance due to heap memory allocation and increased method calls on the stack compared to a sequential approach, the priority here is to keep the code as simple as possible to align with the educational goal of teaching about databases (and again mostly learn).
+
+The code follows a simple idea. We have a deserializer class responsible for holding the protocol builder (inspired by the [builder pattern](https://en.wikipedia.org/wiki/Builder_pattern)).This class initiates the state machine by calling the StartState. Each state adds values to the protocol builder. When all states execute successfully, the deserializer calls the Build method and returns the deserialized protocol as a [RequestProtocol contract class](https://github.com/RyanMouraBrocco/RyansDB/tree/main/src/Protocol/Contracts/Request).  The diagram below illustrates the flow and its association with the state machine definition.
+
+<p align="center">
+  <img src="https://github.com/RyanMouraBrocco/RyansDB/blob/main/docs/imgs/protocol/class_diagram_request_deserializer.png" />
+</p>
+
+Check out the code [here](https://github.com/RyanMouraBrocco/RyansDB/tree/main/src/Protocol/Serialization)
 
 ### 2. Response Protocol
 
 <p align="center">
-  <img src="https://github.com/RyanMouraBrocco/RyansDB/blob/main/docs/imgs/state_machine_response_protocol.png" />
+  <img src="https://github.com/RyanMouraBrocco/RyansDB/blob/main/docs/imgs/protocol/state_machine_response_protocol.png" />
 </p>
 
 The response protocol has been designed but is not yet implemented. It's included here because it will be necessary when creating the RyansDbClient.
