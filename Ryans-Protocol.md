@@ -50,7 +50,7 @@ For me, the biggest advantage of a binary protocol is the ability to transmit sm
 
 ## State Machines
 
-It's crucial to have well-defined state machines for deserializing protocol formats within a class. This is even more important for ensuring the correctness of the transmitted data. Then here some state machines i created (using deterministic finite automaton) to deserialize the information of both the request and response protocol formats.
+It's crucial to have well-defined state machines for deserializing protocol formats within a class. This is even more important for ensuring the correctness of the transmitted data. Of course, I could use a regex here to extract this data in a more performant way, but as I said, the idea here in this open-source project is to help develop the skills necessary to create a functional database. Therefore, here are some state machines I created (using deterministic finite automata) to deserialize the information of both the request and response protocol formats.
 
 ### 1. Request Protocol
 
