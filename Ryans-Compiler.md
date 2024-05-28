@@ -2,7 +2,7 @@
 
 For our lexical analyzer i need to decide whats will be the tokens and reserved words. Then we will used the table below as a definition
 
-First of all, we need to create our lexical analyzer (a.k.a. scanner) to tokenize the plain text received from the Ryans Protocol. The lexical analyzer used here is entirely developed by myself and **must not** be used in a production environment. If you are looking for a professional lexical analyzer, I recommend you consider market solutions such as [flex](https://en.wikipedia.org/wiki/Flex_(lexical_analyser_generator)).
+First of all, we need to create our lexical analyzer (a.k.a. scanner) to tokenize the plain text received from the [[RyansProtocol|Ryans-Protocol]]. The lexical analyzer used here is entirely developed by myself and **must not** be used in a production environment. If you are looking for a professional lexical analyzer, I recommend you consider market solutions such as [flex](https://en.wikipedia.org/wiki/Flex_(lexical_analyser_generator)).
 
 For our lexical analyzer, I need to decide what will be the tokens and reserved words. We will use the table below as a definition:
 
