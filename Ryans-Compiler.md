@@ -1,4 +1,4 @@
-# What is Ryans Compiler ?
+# What is RyansCompiler ?
 
 Ryans Compiler is designed to receive a SQL query and transform it into a structure that the data access layer can use not only to fetch the requested data but also to insert data and create and update structures.
 
