@@ -1,4 +1,8 @@
-# Ryans Compiler
+# What is Ryans Compiler ?
+
+Ryans Compiler is designed to receive a SQL query and transform it into a structure that the data access layer can use not only to fetch the requested data but also to insert data and create and update structures.
+
+## Lexical Analyzer
 
 For our lexical analyzer i need to decide whats will be the tokens and reserved words. Then we will used the table below as a definition
 
