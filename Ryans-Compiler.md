@@ -35,3 +35,13 @@ For our lexical analyzer, I need to decide what will be the tokens and reserved 
 | ]                 |  RIGHT_BRACKET          |
 | (                 |  LEFT_PARENTHESIS       |
 | )                 |  RIGHT_PARENTHESIS      |
+
+For the execution of the lexical analyzer, I created a state machine (non-deterministic automata) to simplify the understanding of the code. However, the implementation does not follow the state machine 100%. I reused some states to perform more than one character read. For example, the "Get Select" state will identify the string "SELECT" and create the token.
+
+
+<p align="center">
+  <img src="https://github.com/RyanMouraBrocco/RyansDB/blob/main/docs/imgs/compiler/state_machine_lexycal_analyzer_p1.png" />
+</p>
+<p align="center">
+  <img src="https://github.com/RyanMouraBrocco/RyansDB/blob/main/docs/imgs/compiler/state_machine_lexycal_analyzer_p2.png" />
+</p>
