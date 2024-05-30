@@ -28,7 +28,7 @@ For our lexical analyzer, I need to decide what will be the tokens and reserved 
 | <                 |  LESS_THAN              |
 | <=                |  LESS_OR_EQUAL_THAN     |
 | =                 |  EQUAL                  |
-| NULL              |  NULL                   |
+| NULL              |  NULL_VALUE             |
 | NOT               |  NOT                    |
 | IS                |  IS                     |
 | [                 |  LEFT_BRACKET           |
