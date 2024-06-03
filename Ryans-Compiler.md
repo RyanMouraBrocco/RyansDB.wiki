@@ -36,6 +36,17 @@ For our lexical analyzer, I need to decide what will be the tokens and reserved 
 | BIT                        |  BIT                    |
 | NCHAR                      |  NCHAR                  |
 | CHAR                       |  CHAR                   |
+| PRIMARY                    |  PRIMARY                |
+| FOREIGN                    |  FOREIGN                |
+| KEY                        |  KEY                    |
+| CREATE                     |  CREATE                 |
+| TABLE                      |  TABLE                  |
+| DROP                       |  DROP                   |
+| ALTER                      |  ALTER                  |
+| ADD                        |  ADD                    |
+| CONSTRAINT                 |  CONSTRAIN              |
+| UNIQUE                     |  UNIQUE                 |
+| INDEX                      |  INDEX                  |
 | *                          |  ASTERISK               |
 | ,                          |  COMMA                  |
 | .                          |  DOT                    |
