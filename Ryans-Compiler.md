@@ -10,31 +10,43 @@ First of all, we need to create our lexical analyzer (a.k.a. scanner) to tokeniz
 
 For our lexical analyzer, I need to decide what will be the tokens and reserved words. We will use the table below as a definition:
 
-| Lexemes           | Token                   |
-| :---------------- | :---------------------: |
-| [A-Za-z]+         |  IDENTIFIER             |
-| [0-9]+            |  INTEGER_NUMBER         |
-| [0-9]+.[0-9]*     |  DECIMAL_NUMBER         |
-| ^'.*?'$           |  STRING                 |
-| SELECT            |  SELECT                 |
-| *                 |  ASTERISK               |
-| ,                 |  COMMA                  |
-| .                 |  DOT                    |
-| ;                 |  SEMICOLON              |
-| FROM              |  FROM                   |
-| WHERE             |  WHERE                  |
-| >                 |  GREATER_THAN           |
-| >=                |  GREATER_OR_EQUAL_THAN  |
-| <                 |  LESS_THAN              |
-| <=                |  LESS_OR_EQUAL_THAN     |
-| =                 |  EQUAL                  |
-| NULL              |  NULL_VALUE             |
-| NOT               |  NOT                    |
-| IS                |  IS                     |
-| [                 |  LEFT_BRACKET           |
-| ]                 |  RIGHT_BRACKET          |
-| (                 |  LEFT_PARENTHESIS       |
-| )                 |  RIGHT_PARENTHESIS      |
+| Lexemes                    | Token                   |
+| :------------------------- | :---------------------: |
+| ([A-Za-z]+|\[[A-Za-z]+\])  |  IDENTIFIER             |
+| @[A-Za-z]+                 |  VARIABLE               |
+| [0-9]+                     |  INTEGER_NUMBER         |
+| [0-9]+.[0-9]*              |  DECIMAL_NUMBER         |
+| ^'.*?'$                    |  STRING                 |
+| SELECT                     |  SELECT                 |
+| FROM                       |  FROM                   |
+| WHERE                      |  WHERE                  |
+| NULL                       |  NULL_VALUE             |
+| NOT                        |  NOT                    |
+| IS                         |  IS                     |
+| INSERT                     |  INSERT                 |
+| UPDATE                     |  UPDATE                 |
+| DELETE                     |  DELETE                 |
+| SET                        |  SET                    |
+| INTO                       |  INTO                   |
+| VALUES                     |  VALUES                 |
+| DECLARE                    |  DECLARE                |
+| INT                        |  INT                    |
+| NVARCHAR                   |  NVARCHAR               |
+| VARCHAR                    |  VARCHAR                |
+| BIT                        |  BIT                    |
+| NCHAR                      |  NCHAR                  |
+| CHAR                       |  CHAR                   |
+| *                          |  ASTERISK               |
+| ,                          |  COMMA                  |
+| .                          |  DOT                    |
+| ;                          |  SEMICOLON              |
+| >                          |  GREATER_THAN           |
+| >=                         |  GREATER_OR_EQUAL_THAN  |
+| <                          |  LESS_THAN              |
+| <=                         |  LESS_OR_EQUAL_THAN     |
+| =                          |  EQUAL                  |
+| (                          |  LEFT_PARENTHESIS       |
+| )                          |  RIGHT_PARENTHESIS      |
 
 For the execution of the lexical analyzer, I created a state machine (non-deterministic automata) to simplify the understanding of the code. However, the implementation does not follow the state machine 100%. I reused some states to perform more than one character read. For example, the "Get Select" state will identify the string "SELECT" and create the token.
 
