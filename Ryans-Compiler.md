@@ -68,7 +68,7 @@ For our lexical analyzer, I need to decide what will be the tokens and reserved 
 | (                          |  LEFT_PARENTHESIS       |
 | )                          |  RIGHT_PARENTHESIS      |
 
-For the execution of the lexical analyzer, I created a state machine (non-deterministic automata) to simplify the understanding of the code. However, the implementation does not use a state machine. The code uses a linear approach instead because it is simpler and more performant than creating a non-deterministic automata code or converting it to deterministic automata code. Look at the state machine as a guide for what the lexical analyzer should recognize.
+For the execution of the lexical analyzer, I created a state machine (non-deterministic automata) to simplify the understanding of the code. However, the implementation does not use a state machine. The code uses a "procedural" approach instead because it is simpler and more performant than creating a non-deterministic automata code or converting it to deterministic automata code. Look at the state machine as a guide for what the lexical analyzer should recognize.
 
 <p align="center">
   <img src="https://github.com/RyanMouraBrocco/RyansDB/blob/main/docs/imgs/compiler/state_machine_lexycal_analyzer_p1.png" />
