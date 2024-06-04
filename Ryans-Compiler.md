@@ -12,7 +12,7 @@ For our lexical analyzer, I need to decide what will be the tokens and reserved 
 
 | Lexemes                    | Token                   |
 | :------------------------- | :---------------------: |
-| ([A-Za-z]+|\[[A-Za-z]+\])  |  IDENTIFIER             |
+| ([A-Za-z]+\|\[[A-Za-z]+\])  |  IDENTIFIER             |
 | @[A-Za-z]+                 |  VARIABLE               |
 | [0-9]+                     |  INTEGER_NUMBER         |
 | [0-9]+.[0-9]*              |  DECIMAL_NUMBER         |
@@ -39,14 +39,16 @@ For our lexical analyzer, I need to decide what will be the tokens and reserved 
 | PRIMARY                    |  PRIMARY                |
 | FOREIGN                    |  FOREIGN                |
 | KEY                        |  KEY                    |
-| CREATE                     |  CREATE                 |
+| DATABASE                   |  DATABASE               |
 | TABLE                      |  TABLE                  |
+| CREATE                     |  CREATE                 |
 | DROP                       |  DROP                   |
 | ALTER                      |  ALTER                  |
 | ADD                        |  ADD                    |
 | CONSTRAINT                 |  CONSTRAIN              |
 | UNIQUE                     |  UNIQUE                 |
 | INDEX                      |  INDEX                  |
+| AND                        |  AND                    |
 | *                          |  ASTERISK               |
 | ,                          |  COMMA                  |
 | .                          |  DOT                    |
