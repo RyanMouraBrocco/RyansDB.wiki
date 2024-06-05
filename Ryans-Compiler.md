@@ -76,5 +76,17 @@ For the execution of the lexical analyzer, I created a state machine (non-determ
 <p align="center">
   <img src="https://github.com/RyanMouraBrocco/RyansDB/blob/main/docs/imgs/compiler/state_machine_lexycal_analyzer_p2.png" />
 </p>
+<p align="center">
+  <img src="https://github.com/RyanMouraBrocco/RyansDB/blob/main/docs/imgs/compiler/state_machine_lexycal_analyzer_p3.png" />
+</p>
+<p align="center">
+  <img src="https://github.com/RyanMouraBrocco/RyansDB/blob/main/docs/imgs/compiler/state_machine_lexycal_analyzer_p4.png" />
+</p>
+<p align="center">
+  <img src="https://github.com/RyanMouraBrocco/RyansDB/blob/main/docs/imgs/compiler/state_machine_lexycal_analyzer_p5.png" />
+</p>
+<p align="center">
+  <img src="https://github.com/RyanMouraBrocco/RyansDB/blob/main/docs/imgs/compiler/state_machine_lexycal_analyzer_p6.png" />
+</p>
 
 Look up the code [here](https://github.com/RyanMouraBrocco/RyansDB/tree/main/src/Compiler/LexycalAnalyser)
