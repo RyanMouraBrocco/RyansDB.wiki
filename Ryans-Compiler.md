@@ -89,4 +89,6 @@ For the execution of the lexical analyzer, I created a state machine (non-determ
   <img src="https://github.com/RyanMouraBrocco/RyansDB/blob/main/docs/imgs/compiler/state_machine_lexycal_analyzer_p6.png" />
 </p>
 
+The `EndChar` function is declared in the code to define which character is an end character.
+
 Look up the code [here](https://github.com/RyanMouraBrocco/RyansDB/tree/main/src/Compiler/LexycalAnalyser)
