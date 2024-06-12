@@ -97,3 +97,80 @@ Look up the code [here](https://github.com/RyanMouraBrocco/RyansDB/tree/main/src
 
 Building ...
 
+Context-Free Grammar
+
+#### Conditional_Operation
+```
+OR -> OR or OR | AN
+AN -> AN and AN | T
+T -> NOT N| ( OR ) | C
+C -> F = F | F like F | F > F | F >= F | F < F | F <= F | F
+F -> identifier.identifier | identifier | variable | string | integer_number | decimal_number | N
+N -> null_value
+```
+
+#### SELECT
+```
+S -> select A from F ; | select A from F where C ;
+A -> * | *,A | identifier,A | identifier
+F -> F inner join O on C | O
+O -> identifier identifier | identifier
+C -> Conditional_Operation
+```
+
+#### INSERT
+```
+I -> insert into identifier values (A) ;| insert into identifier (A) values (A) ;
+A -> identifier,A | identifier
+```
+
+#### UPDATE
+```
+U -> update N set S where C ;
+S -> IF = F,S | IF = F
+N -> identifier | identifier identifier
+F -> IF | variable | string | integer_number | decimal_number | null_value
+IF -> identifier.identifier | identifier
+C -> Conditional_Operation
+```
+
+#### DELETE
+```
+U -> delete N where C ;
+N -> identifier | identifier identifier
+C -> Conditional_Operation
+```
+
+#### CREATE DATABASE
+```
+D -> create database identifier ;
+```
+
+#### DROP DATABSE
+```
+D -> drop database identifier ;
+```
+
+#### CREATE TABLE
+```
+T -> create table identifier (D) ;
+D -> identifier TY , D | identifier TY TE, D | identifier TY TE | identifier TY
+TY -> integer_number | decimal_number | nvarchar( integer_number ) | varchar ( integer_number ) | nchar( integer_number ) | char ( integer number ) 
+TE -> TEC TE | TEC
+TEC -> primary key | null | not null | unique
+```
+
+#### ALTER TABLE
+```
+T -> alter table identifider add column B;
+B -> add column D| drop column identifier | add foreign key identifier references identifider (identifier)
+D -> identifier TY TE | identifier TY
+TY -> integer_number | decimal_number | nvarchar( integer_number ) | varchar ( integer_number ) | nchar( integer_number ) | char ( integer number )
+TE -> TEC TE | TEC
+TEC -> primary key | null | not null | unique
+```
+
+#### DROP TABLE
+```
+T -> drop table identifier ;
+```
