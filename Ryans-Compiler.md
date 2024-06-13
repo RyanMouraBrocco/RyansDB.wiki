@@ -105,11 +105,16 @@ Context-Free Grammar
 #### Logical Operation
 ```
 <logical_expression> ::= <logical_expression> OR <logical_expression> | <and_expression>
+
 <and_expression> ::= <and_expression> AND <and_expression> | <token_expression>
-<token_expression> ::= NOT <null_expression> | ( <logical_expression> ) | C
-<comparison_expression> -> <factor_expression> = <factor_expression> | <factor_expression> like <factor_expression> | <factor_expression> > <factor_expression> | <factor_expression> >= <factor_expression> | <factor_expression> < <factor_expression> | <factor_expression> <= <factor_expression> | <factor_expression>
-<factor_expression> -> IDENTIFIER.IDENTIFIER | IDENTIFIER | VARIABLE | STRING | INTEGER_NUMBER | DECIMAL_NUMBER | <null_expression>
-<null_expression> -> NULL_VALUE
+
+<token_expression> ::= NOT <null_expression> | ( <logical_expression> ) | <comparison_expression>
+
+<comparison_expression> ::= <factor_expression> = <factor_expression> | <factor_expression> like <factor_expression> | <factor_expression> > <factor_expression> | <factor_expression> >= <factor_expression> | <factor_expression> < <factor_expression> | <factor_expression> <= <factor_expression> | <factor_expression>
+
+<factor_expression> ::= IDENTIFIER.IDENTIFIER | IDENTIFIER | VARIABLE | STRING | INTEGER_NUMBER | DECIMAL_NUMBER | <null_expression>
+
+<null_expression> ::= NULL_VALUE
 ```
 
 #### SELECT
