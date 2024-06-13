@@ -95,18 +95,21 @@ Look up the code [here](https://github.com/RyanMouraBrocco/RyansDB/tree/main/src
 
 ## Syntax Analyzer
 
-Building ...
+For our syntax analyzer, we need to determine how our grammar works and if the tokens parsed in the lexical analyzer are in a correct order. Again, this is just a study/teaching project, and everything here should not be used in a production environment. If you are looking for a syntax analyzer, I recommend using [Yacc](https://en.wikipedia.org/wiki/Yacc).
+
+The grammar here must be a Context-Free Grammar, and for this, we will use the [BNF (Backus-Naur Form)](https://en.wikipedia.org/wiki/Backus%E2%80%93Naur_form) notation to define our grammar.
 
 Context-Free Grammar
 
-#### Conditional_Operation
+
+#### Logical Operation
 ```
-OR -> OR or OR | AN
-AN -> AN and AN | T
-T -> NOT N| ( OR ) | C
-C -> F = F | F like F | F > F | F >= F | F < F | F <= F | F
-F -> identifier.identifier | identifier | variable | string | integer_number | decimal_number | N
-N -> null_value
+<logical_expression> ::= <logical_expression> OR <logical_expression> | <and_expression>
+<and_expression> ::= <and_expression> AND <and_expression> | <token_expression>
+<token_expression> ::= NOT <null_expression> | ( <logical_expression> ) | C
+<comparison_expression> -> <factor_expression> = <factor_expression> | <factor_expression> like <factor_expression> | <factor_expression> > <factor_expression> | <factor_expression> >= <factor_expression> | <factor_expression> < <factor_expression> | <factor_expression> <= <factor_expression> | <factor_expression>
+<factor_expression> -> IDENTIFIER.IDENTIFIER | IDENTIFIER | VARIABLE | STRING | INTEGER_NUMBER | DECIMAL_NUMBER | <null_expression>
+<null_expression> -> NULL_VALUE
 ```
 
 #### SELECT
