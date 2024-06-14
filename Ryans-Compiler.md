@@ -104,15 +104,15 @@ Context-Free Grammar
 
 #### Logical Operation
 ```
-<logical_expression> ::= <logical_expression> OR <logical_expression> | <and_expression>
+<logical_expression> ::= <and_expression> OR <logical_expression> | <and_expression>
 
-<and_expression> ::= <and_expression> AND <and_expression> | <token_expression>
+<and_expression> ::= <token_expression> AND <and_expression> | <token_expression>
 
-<token_expression> ::= NOT <null_expression> | ( <logical_expression> ) | <comparison_expression>
+<token_expression> ::= NOT <null_expression> | NOT <factor_expression> | ( <logical_expression> ) | <comparison_expression>
 
-<comparison_expression> ::= <factor_expression> <compare_action> <factor_expression> 
+<comparison_expression> ::= <factor_expression> <compare_action> <factor_expression> | <factor_expression>
 
-<compare_action> ::= = | LIKE | > | >= | < | <=
+<compare_action> ::= LIKE | = | > | >= | < | <=
 
 <factor_expression> ::= <identifier_attribute> | VARIABLE | STRING | INTEGER_NUMBER | DECIMAL_NUMBER | <null_expression>
 
@@ -123,20 +123,22 @@ Context-Free Grammar
 
 #### SELECT
 ```
-<select> ::= SELECT <select_item> FROM <from> ; | select <select_item> from <from> where <logical_expression> ;
+<select> ::= SELECT <select_item> FROM <from> ; | SELECT <select_item> FROM <from> WHERE <logical_expression> ;
 
 <select_item> ::= * | *,<select_item> | IDENTIFIER,<select_item> | IDENTIFIER
 
-<from> ::= <from> INNER JOIN <table_name> ON <logical_expression> | <table_name>
+<from> ::= <table_name> <join> | <table_name>
+
+<join> ::= INNER JOIN <table_name> ON <logical_expression> | INNER JOIN <table_name> ON <logical_expression> <join>
 
 <table_name> ::= IDENTIFIER IDENTIFIER | IDENTIFIER
 ```
 
 #### INSERT
 ```
-<insert> ::= INSERT INTO IDENTIFIER values (<insert_identifiers>) ;| INSERT INTO IDENTIFIER (<insert_identifiers>) values (<insert_values>) ;
+<insert> ::= INSERT INTO IDENTIFIER VALUES (<insert_values>) ; | INSERT INTO IDENTIFIER (<insert_identifiers>) VALUES (<insert_values>) ;
 
-<insert_values> ::= <insert_value>,<insert_value> | <insert_value>
+<insert_values> ::= <insert_value>,<insert_values> | <insert_value>
 
 <insert_value> ::= IDENTIFIER | VARIABLE | STRING | INTEGER_NUMBER | DECIMAL_NUMBER | NULL_VALUE
 
@@ -186,7 +188,7 @@ Context-Free Grammar
 ```
 <alter_table> ::= ALTER TABLE IDENTIFIER <alter_command> ;
 
-<alter_command> ::= ADD COLUUMN <column_definition> | DROP COLUMN IDENTIFIER | ADD FOREIGN KEY IDENTIFIER REFERENCES IDENTIFIER (IDENTIFIER)
+<alter_command> ::= ADD COLUMN <column_definition> | DROP COLUMN IDENTIFIER | ADD FOREIGN KEY IDENTIFIER REFERENCES IDENTIFIER (IDENTIFIER)
 ```
 
 #### DROP TABLE
