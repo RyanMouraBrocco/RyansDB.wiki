@@ -184,9 +184,9 @@ Context-Free Grammar
 
 #### ALTER TABLE
 ```
-<alter_table> -> ALTER TABLE IDENTIFIER <alter_command> ;
+<alter_table> ::= ALTER TABLE IDENTIFIER <alter_command> ;
 
-<alter_command> -> ADD COLUUMN <column_definition> | DROP COLUMN IDENTIFIER | ADD FOREIGN KEY IDENTIFIER REFERENCES IDENTIFIER (IDENTIFIER)
+<alter_command> ::= ADD COLUUMN <column_definition> | DROP COLUMN IDENTIFIER | ADD FOREIGN KEY IDENTIFIER REFERENCES IDENTIFIER (IDENTIFIER)
 ```
 
 #### DROP TABLE
