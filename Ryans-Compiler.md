@@ -110,75 +110,86 @@ Context-Free Grammar
 
 <token_expression> ::= NOT <null_expression> | ( <logical_expression> ) | <comparison_expression>
 
-<comparison_expression> ::= <factor_expression> = <factor_expression> | <factor_expression> like <factor_expression> | <factor_expression> > <factor_expression> | <factor_expression> >= <factor_expression> | <factor_expression> < <factor_expression> | <factor_expression> <= <factor_expression> | <factor_expression>
+<comparison_expression> ::= <factor_expression> <compare_action> <factor_expression> 
 
-<factor_expression> ::= IDENTIFIER.IDENTIFIER | IDENTIFIER | VARIABLE | STRING | INTEGER_NUMBER | DECIMAL_NUMBER | <null_expression>
+<compare_action> ::= = | LIKE | > | >= | < | <=
+
+<factor_expression> ::= <identifier_attribute> | VARIABLE | STRING | INTEGER_NUMBER | DECIMAL_NUMBER | <null_expression>
+
+<identifier_attribute> ::= IDENTIFIER.IDENTIFIER | IDENTIFIER
 
 <null_expression> ::= NULL_VALUE
 ```
 
 #### SELECT
 ```
-S -> select A from F ; | select A from F where C ;
-A -> * | *,A | identifier,A | identifier
-F -> F inner join O on C | O
-O -> identifier identifier | identifier
-C -> Conditional_Operation
+<select> ::= SELECT <select_item> FROM <from> ; | select <select_item> from <from> where <logical_expression> ;
+
+<select_item> ::= * | *,<select_item> | IDENTIFIER,<select_item> | IDENTIFIER
+
+<from> ::= <from> INNER JOIN <table_name> ON <logical_expression> | <table_name>
+
+<table_name> ::= IDENTIFIER IDENTIFIER | IDENTIFIER
 ```
 
 #### INSERT
 ```
-I -> insert into identifier values (A) ;| insert into identifier (A) values (A) ;
-A -> identifier,A | identifier
+<insert> ::= INSERT INTO IDENTIFIER values (<insert_identifiers>) ;| INSERT INTO IDENTIFIER (<insert_identifiers>) values (<insert_values>) ;
+
+<insert_values> ::= <insert_value>,<insert_value> | <insert_value>
+
+<insert_value> ::= IDENTIFIER | VARIABLE | STRING | INTEGER_NUMBER | DECIMAL_NUMBER | NULL_VALUE
+
+<insert_identifiers> ::= IDENTIFIER,<insert_identifiers> | IDENTIFIER
 ```
 
 #### UPDATE
 ```
-U -> update N set S where C ;
-S -> IF = F,S | IF = F
-N -> identifier | identifier identifier
-F -> IF | variable | string | integer_number | decimal_number | null_value
-IF -> identifier.identifier | identifier
-C -> Conditional_Operation
+<update> ::= UPDATE IDENTIFIER SET <update_set> WHERE <logical_expression> ;
+
+<update_set> ::= <identifier_attribute> = <factor_expression>,<update_set> | <identifier_attribute> = <factor_expression>
 ```
 
 #### DELETE
 ```
-U -> delete N where C ;
-N -> identifier | identifier identifier
-C -> Conditional_Operation
+<delete> ::= DELETE IDENTIFIER WHERE <logical_expression> ;
 ```
 
 #### CREATE DATABASE
 ```
-D -> create database identifier ;
+<create_database> ::= CREATE DATABASE IDENTIFIER ;
 ```
 
 #### DROP DATABSE
 ```
-D -> drop database identifier ;
+<drop_database> ::= DROP DATABASE IDENTIFIER ;
 ```
 
 #### CREATE TABLE
 ```
-T -> create table identifier (D) ;
-D -> identifier TY , D | identifier TY TE, D | identifier TY TE | identifier TY
-TY -> integer_number | decimal_number | nvarchar( integer_number ) | varchar ( integer_number ) | nchar( integer_number ) | char ( integer number ) 
-TE -> TEC TE | TEC
-TEC -> primary key | null | not null | unique
+<create_table> ::= CREATE TABLE IDENTIFIDER ( <column_definition> ) ;
+
+<columns_definitions> ::= IDENTIFIER <column_definition>,<columns_definitions> | IDENTIFIER <column_definition>
+
+<column_definition> ::= <column_type> <column_constraints> | <column_constraints> <column_type> | <column_type>
+
+<column_type> ::= INTEGER_NUMBER | DECIMAL_NUMBER | <text_type>( INTEGER_NUMBER )
+
+<text_type> ::= NVARCHAR | VARCHAR | NCHAR | CHAR
+
+<column_constraints> ::= <column_constraint> <column_constraints> | <column_constraint>
+
+<column_constraint> ::= PRIMARY KEY | NULL | NOT NULL | UNIQUE
 ```
 
 #### ALTER TABLE
 ```
-T -> alter table identifider add column B;
-B -> add column D| drop column identifier | add foreign key identifier references identifider (identifier)
-D -> identifier TY TE | identifier TY
-TY -> integer_number | decimal_number | nvarchar( integer_number ) | varchar ( integer_number ) | nchar( integer_number ) | char ( integer number )
-TE -> TEC TE | TEC
-TEC -> primary key | null | not null | unique
+<alter_table> -> ALTER TABLE IDENTIFIER <alter_command> ;
+
+<alter_command> -> ADD COLUUMN <column_definition> | DROP COLUMN IDENTIFIER | ADD FOREIGN KEY IDENTIFIER REFERENCES IDENTIFIER (IDENTIFIER)
 ```
 
 #### DROP TABLE
 ```
-T -> drop table identifier ;
+<drop::table> ::= DROP TABLE IDENTIFIER ;
 ```
