@@ -112,7 +112,7 @@ Context-Free Grammar
 
 <comparison_expression> ::= <factor_expression> <compare_action> <factor_expression> | <factor_expression>
 
-<compare_action> ::= LIKE | = | > | >= | < | <=
+<compare_action> ::= > | >= | < | <= | =
 
 <factor_expression> ::= <identifier_attribute> | VARIABLE | STRING | INTEGER_NUMBER | DECIMAL_NUMBER | <null_expression>
 
