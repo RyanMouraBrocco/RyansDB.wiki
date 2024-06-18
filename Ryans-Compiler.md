@@ -56,6 +56,9 @@ For our lexical analyzer, I need to decide what will be the tokens and reserved 
 | INDEX                      |  INDEX                  |
 | AND                        |  AND                    |
 | OR                         |  OR                     |
+| INNER                      |  INNER                  |
+| JOIN                       |  JOIN                   |
+| ON                         |  ON                     |
 | *                          |  ASTERISK               |
 | ,                          |  COMMA                  |
 | .                          |  DOT                    |
