@@ -196,5 +196,5 @@ Context-Free Grammar
 
 #### DROP TABLE
 ```
-<drop::table> ::= DROP TABLE IDENTIFIER ;
+<drop_table> ::= DROP TABLE IDENTIFIER ;
 ```
