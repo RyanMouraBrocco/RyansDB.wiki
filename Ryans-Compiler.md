@@ -143,7 +143,7 @@ Context-Free Grammar
 
 <insert_values> ::= <insert_value>,<insert_values> | <insert_value>
 
-<insert_value> ::= IDENTIFIER | VARIABLE | STRING | INTEGER_NUMBER | DECIMAL_NUMBER | NULL_VALUE
+<insert_value> ::= VARIABLE | STRING | INTEGER_NUMBER | DECIMAL_NUMBER | NULL_VALUE
 
 <insert_identifiers> ::= IDENTIFIER,<insert_identifiers> | IDENTIFIER
 ```
