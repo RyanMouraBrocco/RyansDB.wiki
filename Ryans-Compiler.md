@@ -59,6 +59,7 @@ For our lexical analyzer, I need to decide what will be the tokens and reserved 
 | INNER                      |  INNER                  |
 | JOIN                       |  JOIN                   |
 | ON                         |  ON                     |
+| COLUMN                     |  COLUMN                 |
 | *                          |  ASTERISK               |
 | ,                          |  COMMA                  |
 | .                          |  DOT                    |
