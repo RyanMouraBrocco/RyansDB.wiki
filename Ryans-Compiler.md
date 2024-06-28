@@ -60,6 +60,7 @@ For our lexical analyzer, I need to decide what will be the tokens and reserved 
 | JOIN                       |  JOIN                   |
 | ON                         |  ON                     |
 | COLUMN                     |  COLUMN                 |
+| REFERENCES                 |  REFERENCES             |
 | *                          |  ASTERISK               |
 | ,                          |  COMMA                  |
 | .                          |  DOT                    |
