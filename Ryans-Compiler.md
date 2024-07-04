@@ -113,17 +113,15 @@ Context-Free Grammar
 
 <and_expression> ::= <token_expression> AND <and_expression> | <token_expression>
 
-<token_expression> ::= NOT <null_expression> | NOT <factor_expression> | ( <logical_expression> ) | <comparison_expression>
+<token_expression> ::= NOT <factor_expression> | ( <logical_expression> ) | <comparison_expression>
 
 <comparison_expression> ::= <factor_expression> <compare_action> <factor_expression> | <factor_expression>
 
 <compare_action> ::= > | >= | < | <= | =
 
-<factor_expression> ::= <identifier_attribute> | VARIABLE | STRING | INTEGER_NUMBER | DECIMAL_NUMBER | <null_expression>
+<factor_expression> ::= <identifier_attribute> | VARIABLE | STRING | INTEGER_NUMBER | DECIMAL_NUMBER | NULL_VALUE
 
 <identifier_attribute> ::= IDENTIFIER.IDENTIFIER | IDENTIFIER
-
-<null_expression> ::= NULL_VALUE
 ```
 
 #### SELECT
