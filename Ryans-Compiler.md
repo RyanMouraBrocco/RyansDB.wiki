@@ -198,3 +198,21 @@ Context-Free Grammar
 ```
 <drop_table> ::= DROP TABLE IDENTIFIER ;
 ```
+
+## Semantic Analyzer
+
+The semantic analyzer is an important process within a compiler that validates certain aspects that the syntax analyzer cannot. The first step of the semantic analyzer in the Ryans Compiler is to analyze only the `Logical Operation`, checking if the `comparision_expression` has matching types. Of course, in the future, this code will evolve to check for type mismatches, scope variations, and whether variables were previously declared.
+
+The process of analyzing the semantics starts by looking for all the `logical_operation nodes` using a BFS search approach ([see more](https://en.wikipedia.org/wiki/Breadth-first_search)). After getting all the `logical_operation nodes` and saving them in a list, we need to check what a **logical_expression node** looks like.
+
+<p align="center">
+  <img src="https://github.com/RyanMouraBrocco/RyansDB/blob/main/docs/imgs/compiler/logical_expression_tree_example.png" />
+</p>
+
+The tree above is an example of how the abstract syntax tree could look for a `logical_operation node`. Based on the image, it is possible to notice that the green parts are the parts that we must check to ensure the data is valid. In the red parts, the code will only restart from the top (like recursion).
+
+To analyze the green nodes, we must use the Depth-first search algorithm ([see more](https://en.wikipedia.org/wiki/Tree_traversal)), and we can find three scenarios:
+
+1. We reach the `comparision_expression node`, then we need to check if the left and right nodes are of the same type or if it is an identifier **(the identifiers will be checked only at runtime)**.
+2. We reach a `token_expression node` with two children, so we must check the second child node, which needs to be a `factor_expression`, and check if it is an `identifier`.
+3. We reach a `token_expression node` with one child, so we must check the first child node, which needs to be a `factor_expression`, and check if it is an `identifier`.
