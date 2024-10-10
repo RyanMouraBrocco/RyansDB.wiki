@@ -37,6 +37,7 @@ For our lexical analyzer, I need to decide what will be the tokens and reserved 
 | VALUES                     |  VALUES                 |
 | DECLARE                    |  DECLARE                |
 | INT                        |  INT                    |
+| DECIMAL                    |  DECIMAL                |
 | NVARCHAR                   |  NVARCHAR               |
 | VARCHAR                    |  VARCHAR                |
 | BIT                        |  BIT                    |
@@ -178,7 +179,7 @@ Context-Free Grammar
 
 <column_definition> ::= <column_type> <column_constraints> | <column_constraints> <column_type> | <column_type>
 
-<column_type> ::= INTEGER_NUMBER | DECIMAL_NUMBER | <text_type>( INTEGER_NUMBER )
+<column_type> ::= INT | DECIMAL | <text_type>( INTEGER_NUMBER )
 
 <text_type> ::= NVARCHAR | VARCHAR | NCHAR | CHAR
 
